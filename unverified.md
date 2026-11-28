@@ -540,3 +540,24 @@ Unitree Robotics, Neura Robotics, Fourier Intelligence, XPeng Robotics, Galbot, 
 all fetched/rendered successfully (several as Chinese-language pages, consistent with no US
 hiring presence), none carry a reference to any of this project's five supported ATSes. Likely
 custom or domestic Chinese HR systems, out of scope regardless.
+
+## Prestige batch (Nov 2026) — high-prestige employers not scrapeable yet
+
+Checked each careers page with both a plain fetch and a headless-browser render
+(`catalyst.detect.fetch_rendered_page`); no supported ATS reference appeared on the page.
+Would clear the prestige bar (score >= 6) on field standing + reported intern pay:
+
+- **Tesla** — `tesla.com/careers/search` (in-house job site; ~$46/hr Levels.fyi)
+- **NVIDIA** — `nvidia.com/en-us/about-nvidia/careers/` and `/university-recruiting/` (~$58-67/hr Levels.fyi)
+- **Applied Materials** — `appliedmaterials.com/us/en/careers.html`, `careers.appliedmaterials.com` (~$47/hr Levels.fyi)
+- **Google, Meta, Microsoft, Amazon** — in-house job sites, no third-party ATS (~$45-60/hr Levels.fyi)
+- **Rivian** — `careers.rivian.com`, `rivian.com/careers` (~$40-51/hr, posted co-op range $25-51)
+- **QuantumScape** — `quantumscape.com/careers/` (posted ~$32-47/hr per aggregator)
+- **Rocket Lab** — `rocketlabusa.com/careers/`, `rocketlabcorp.com/careers/` (~$42/hr Glassdoor)
+- **Waymo, Zipline, Joby Aviation, Relativity Space, Intuitive Surgical, Lam Research, KLA, TSMC Arizona,
+  Lucid Motors, Northrop Grumman, Lockheed Martin, General Motors, Ford, Panasonic Energy, Apptronik,
+  Divergent, Base Power, Ascend Elements** — no ATS reference found (JS-only, in-house, Oracle/Phenom,
+  or bot-blocked).
+
+**Ashby job boards** (detected, but no Ashby adapter yet): Helion (`jobs.ashbyhq.com/helion`, $30/hr posted),
+TAE Technologies (`tae-power-solutions__`), Saronic (`saronic`), Hadrian (`hadrian-automation`).

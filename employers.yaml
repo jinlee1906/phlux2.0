@@ -8,6 +8,10 @@
     site: Search
   hq_region: Maplewood, MN
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Agility Robotics
   sector: ROBOTICS
   ats: GREENHOUSE
@@ -16,6 +20,10 @@
     board_token: agilityrobotics
   hq_region: Corvallis, OR
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Air Liquide
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -26,6 +34,10 @@
     site: AirLiquideExternalCareer
   hq_region: Paris, France
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Air Products
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -36,6 +48,10 @@
     site: AP0001
   hq_region: Allentown, PA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Albemarle
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -46,6 +62,10 @@
     site: External
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Amgen
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -56,6 +76,10 @@
     site: Careers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Anduril
   sector: ROBOTICS
   ats: GREENHOUSE
@@ -64,15 +88,23 @@
     board_token: andurilindustries
   hq_region: Costa Mesa, CA
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 42.0
+    pay_source: posted range (Nov 2026)
 - name: Apple
   sector: SEMICONDUCTOR
   ats: SELENIUM
   careers_url: https://jobs.apple.com/en-us/search
   ats_config:
     urls: https://jobs.apple.com/en-us/search?search=process%20engineer&sort=relevance->https://jobs.apple.com/en-us/search?search=battery%20engineer&sort=relevance->https://jobs.apple.com/en-us/search?search=materials%20engineer&sort=relevance
-    instructions: "CSS:.job-title-link a"
+    instructions: CSS:.job-title-link a
   hq_region: Cupertino, CA
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 47.0
+    pay_source: Levels.fyi self-reported
 - name: Archer Aviation
   sector: AEROSPACE
   ats: GREENHOUSE
@@ -81,6 +113,10 @@
     board_token: archer56
   hq_region: San Jose, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Array Technologies
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -91,6 +127,10 @@
     site: Array_Careers
   hq_region: Albuquerque, NM
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Bloom Energy
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -101,6 +141,24 @@
     site: BloomEnergyCareers
   hq_region: San Jose, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 43.0
+    pay_source: posted range (Nov 2026)
+- name: Blue Origin
+  sector: AEROSPACE
+  ats: WORKDAY
+  careers_url: https://www.blueorigin.com/careers/search
+  ats_config:
+    tenant: blueorigin
+    wd_host: wd5
+    site: BlueOrigin
+  hq_region: Kent, WA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 36.0
+    pay_source: aggregator estimate
 - name: Boeing
   sector: AEROSPACE
   ats: WORKDAY
@@ -111,6 +169,10 @@
     site: EXTERNAL_CAREERS
   hq_region: Arlington, VA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Boston Dynamics
   sector: ROBOTICS
   ats: WORKDAY
@@ -121,6 +183,10 @@
     site: Boston_Dynamics
   hq_region: Waltham, MA
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 33.5
+    pay_source: posted range (Nov 2026)
 - name: bp
   sector: OIL_GAS
   ats: WORKDAY
@@ -131,6 +197,10 @@
     site: bpCareers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Bright Machines
   sector: ROBOTICS
   ats: LEVER
@@ -139,6 +209,10 @@
     company: brightmachines
   hq_region: San Francisco, CA
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Bristol Myers Squibb
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -149,6 +223,10 @@
     site: BMS
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 30.0
+    pay_source: posted range (Nov 2026)
 - name: Cabot
   sector: MATERIALS
   ats: WORKDAY
@@ -159,6 +237,10 @@
     site: Careers
   hq_region: Boston, MA
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 25.0
+    pay_source: posted range (Nov 2026)
 - name: Chemours
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -169,6 +251,10 @@
     site: chemours
   hq_region: Wilmington, DE
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Church & Dwight
   sector: COSMETICS_FRAGRANCE
   ats: WORKDAY
@@ -179,6 +265,22 @@
     site: chdcareers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Commonwealth Fusion Systems
+  sector: OTHER
+  ats: LEVER
+  careers_url: https://cfs.energy/careers
+  ats_config:
+    company: cfsenergy
+  hq_region: Devens, MA
+  enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 31.5
+    pay_source: posted range (Nov 2026)
 - name: ConocoPhillips
   sector: OIL_GAS
   ats: WORKDAY
@@ -189,6 +291,10 @@
     site: External
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Covestro
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -199,6 +305,10 @@
     site: cov_external
   hq_region: Leverkusen, Germany
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Dow
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -209,6 +319,10 @@
     site: ExternalCareers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Duke Energy
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -219,6 +333,10 @@
     site: search
   hq_region: Charlotte, NC
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Ecolab
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -229,6 +347,22 @@
     site: Ecolab_External
   hq_region: Saint Paul, MN
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 23.5
+    pay_source: posted range (Nov 2026)
+- name: Electric Hydrogen
+  sector: ENERGY_STORAGE
+  ats: GREENHOUSE
+  careers_url: https://eh2.com/careers/
+  ats_config:
+    board_token: eh2
+  hq_region: San Jose, CA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Enovix
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -239,6 +373,10 @@
     site: External
   hq_region: Fremont, CA
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 42.5
+    pay_source: posted range (Nov 2026)
 - name: Eos Energy Enterprises
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -249,6 +387,10 @@
     site: EoS
   hq_region: Edison, NJ
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Faraday Future
   sector: ENERGY_STORAGE
   ats: GREENHOUSE
@@ -257,6 +399,22 @@
     board_token: faradayfuture
   hq_region: Los Angeles, CA
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 18.5
+    pay_source: posted range (Nov 2026)
+- name: Fervo Energy
+  sector: OTHER
+  ats: GREENHOUSE
+  careers_url: https://fervoenergy.com/careers/
+  ats_config:
+    board_token: fervoenergy
+  hq_region: Houston, TX
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Figure AI
   sector: ROBOTICS
   ats: GREENHOUSE
@@ -265,6 +423,38 @@
     board_token: figureai
   hq_region: San Jose, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 42.5
+    pay_source: posted range (Nov 2026)
+- name: Fluence
+  sector: ENERGY_STORAGE
+  ats: WORKDAY
+  careers_url: https://fluenceenergy.com/careers
+  ats_config:
+    tenant: fluenceenergy
+    wd_host: wd12
+    site: fluenceenergy-jobs
+  hq_region: Arlington, VA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
+- name: GE Aerospace
+  sector: AEROSPACE
+  ats: WORKDAY
+  careers_url: https://careers.geaerospace.com/global/en
+  ats_config:
+    tenant: geaerospace
+    wd_host: wd5
+    site: GE_ExternalSite
+  hq_region: Evendale, OH
+  enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 26.0
+    pay_source: Levels.fyi self-reported
 - name: GE Vernova
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -275,6 +465,10 @@
     site: Vernova_ExternalSite
   hq_region: Cambridge, MA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: General Mills
   sector: FOOD_CPG
   ats: WORKDAY
@@ -285,6 +479,10 @@
     site: GMI_External_Careers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 28.85
+    pay_source: posted range (Nov 2026)
 - name: Group14 Technologies
   sector: ENERGY_STORAGE
   ats: GREENHOUSE
@@ -293,6 +491,22 @@
     board_token: group14
   hq_region: Woodinville, WA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Hermeus
+  sector: AEROSPACE
+  ats: LEVER
+  careers_url: https://www.hermeus.com/careers
+  ats_config:
+    company: hermeus
+  hq_region: Atlanta, GA
+  enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 29.0
+    pay_source: posted range (Nov 2026)
 - name: Huntsman
   sector: SPECIALTY_CHEM
   ats: WORKDAY
@@ -303,6 +517,10 @@
     site: Huntsman
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: IFF
   sector: COSMETICS_FRAGRANCE
   ats: WORKDAY
@@ -313,6 +531,24 @@
     site: IFF_Careers
   hq_region: New York, NY
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Intel
+  sector: SEMICONDUCTOR
+  ats: WORKDAY
+  careers_url: https://jobs.intel.com/en/
+  ats_config:
+    tenant: intel
+    wd_host: wd1
+    site: External
+  hq_region: Santa Clara, CA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 44.42
+    pay_source: Levels.fyi self-reported
 - name: ispace
   sector: AEROSPACE
   ats: LEVER
@@ -321,6 +557,10 @@
     company: ispace-inc
   hq_region: Tokyo, Japan
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Johnson & Johnson
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -331,6 +571,22 @@
     site: JJ
   hq_region: New Brunswick, NJ
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Kairos Power
+  sector: OTHER
+  ats: GREENHOUSE
+  careers_url: https://kairospower.com/careers/
+  ats_config:
+    board_token: kairospower
+  hq_region: Alameda, CA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 32.0
+    pay_source: posted range (Nov 2026)
 - name: LG Energy Solution Arizona
   sector: ENERGY_STORAGE
   ats: GREENHOUSE
@@ -339,6 +595,38 @@
     board_token: lgenergyaz
   hq_region: Queen Creek, AZ
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Lyten
+  sector: ENERGY_STORAGE
+  ats: WORKDAY
+  careers_url: https://lyten.com/careers/
+  ats_config:
+    tenant: lyten
+    wd_host: wd503
+    site: Lyten_External_Career_Site
+  hq_region: San Jose, CA
+  enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Medtronic
+  sector: OTHER
+  ats: WORKDAY
+  careers_url: https://www.medtronic.com/en-us/our-company/careers.html
+  ats_config:
+    tenant: medtronic
+    wd_host: wd1
+    site: MedtronicCareers
+  hq_region: Minneapolis, MN
+  enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Merck
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -349,6 +637,24 @@
     site: SearchJobs
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Micron
+  sector: SEMICONDUCTOR
+  ats: WORKDAY
+  careers_url: https://careers.micron.com/careers
+  ats_config:
+    tenant: micron
+    wd_host: wd1
+    site: External
+  hq_region: Boise, ID
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 50.24
+    pay_source: Levels.fyi self-reported
 - name: Moderna
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -359,6 +665,34 @@
     site: M_tx
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Neuralink
+  sector: ROBOTICS
+  ats: GREENHOUSE
+  careers_url: https://neuralink.com/careers/apply/
+  ats_config:
+    board_token: neuralink
+  hq_region: Fremont, CA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 35.0
+    pay_source: posted range (Nov 2026)
+- name: Oklo
+  sector: OTHER
+  ats: GREENHOUSE
+  careers_url: https://oklo.com/careers/default.aspx
+  ats_config:
+    board_token: oklo
+  hq_region: Santa Clara, CA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 39.5
+    pay_source: posted range ($35-44)
 - name: Path Robotics
   sector: ROBOTICS
   ats: GREENHOUSE
@@ -367,6 +701,10 @@
     board_token: pathrobotics
   hq_region: Columbus, OH
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Pfizer
   sector: PHARMA_BIOTECH
   ats: WORKDAY
@@ -377,6 +715,10 @@
     site: PfizerCareers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Plug Power
   sector: ENERGY_STORAGE
   ats: WORKDAY
@@ -387,6 +729,22 @@
     site: Plug_Power_Inc
   hq_region: Latham, NY
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
+- name: Redwood Materials
+  sector: ENERGY_STORAGE
+  ats: GREENHOUSE
+  careers_url: https://www.redwoodmaterials.com/careers
+  ats_config:
+    board_token: redwoodmaterials
+  hq_region: Carson City, NV
+  enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 47.75
+    pay_source: posted range (Feb 2026, $41-54.50)
 - name: Samsung
   sector: SEMICONDUCTOR
   ats: WORKDAY
@@ -397,6 +755,10 @@
     site: Samsung_Careers
   hq_region: Austin, TX
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Shield AI
   sector: ROBOTICS
   ats: LEVER
@@ -405,6 +767,10 @@
     company: shieldai
   hq_region: San Diego, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 61.0
+    pay_source: AeroEd self-reported
 - name: Sierra Space
   sector: AEROSPACE
   ats: WORKDAY
@@ -415,6 +781,10 @@
     site: Sierra_Space_External_Career_Site
   hq_region: Louisville, CO
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Sila Nanotechnologies
   sector: ENERGY_STORAGE
   ats: GREENHOUSE
@@ -423,6 +793,10 @@
     board_token: silananotechnologies
   hq_region: Alameda, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Solid Power
   sector: ENERGY_STORAGE
   ats: GREENHOUSE
@@ -431,6 +805,10 @@
     board_token: solidpower
   hq_region: Louisville, CO
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: 25.0
+    pay_source: posted range (Nov 2026)
 - name: SpaceX
   sector: AEROSPACE
   ats: GREENHOUSE
@@ -439,6 +817,22 @@
     board_token: spacex
   hq_region: Hawthorne, CA
   enabled: true
+  prestige:
+    field_tier: 3
+    intern_pay_hr: 29.0
+    pay_source: posted range (Nov 2026)
+- name: TerraPower
+  sector: OTHER
+  ats: GREENHOUSE
+  careers_url: https://www.terrapower.com/careers
+  ats_config:
+    board_token: terrapowerllc
+  hq_region: Bellevue, WA
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: null
+    pay_source: unknown
 - name: Toyota Research Institute
   sector: ROBOTICS
   ats: LEVER
@@ -447,6 +841,10 @@
     company: tri
   hq_region: Los Altos, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 65.0
+    pay_source: posted range (Nov 2026)
 - name: Varda Space Industries
   sector: AEROSPACE
   ats: GREENHOUSE
@@ -455,6 +853,24 @@
     board_token: vardaspace
   hq_region: El Segundo, CA
   enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 33.0
+    pay_source: posted range (Nov 2026)
+- name: X-energy
+  sector: OTHER
+  ats: WORKDAY
+  careers_url: https://x-energy.com/careers
+  ats_config:
+    tenant: xenergy
+    wd_host: wd5
+    site: X-energyUS
+  hq_region: Rockville, MD
+  enabled: true
+  prestige:
+    field_tier: 2
+    intern_pay_hr: 25.0
+    pay_source: posted range (Nov 2026)
 - name: Xylem
   sector: ENVIRONMENTAL
   ats: WORKDAY
@@ -465,3 +881,7 @@
     site: xylem-careers
   hq_region: null
   enabled: true
+  prestige:
+    field_tier: 1
+    intern_pay_hr: null
+    pay_source: unknown

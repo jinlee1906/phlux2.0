@@ -59,6 +59,8 @@ class Employer:
     ats_config: dict
     hq_region: str | None
     enabled: bool = True
+    # {field_tier: 1-3, intern_pay_hr: float | None, pay_source: str} — see catalyst/prestige.py
+    prestige: dict | None = None
 
 
 @dataclass

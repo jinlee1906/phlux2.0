@@ -72,6 +72,19 @@ def load_scoring_config(path: Path | str = DEFAULT_CONFIG_PATH) -> Dict[str, Any
     return merged
 
 
+# Employer prestige gate (catalyst/prestige.py). Defaults let everything
+# through, so a config.json without a "prestige" section behaves as before.
+DEFAULT_PRESTIGE_CONFIG: Dict[str, Any] = {
+    "min_score": 0,
+    "excluded_sectors": [],
+}
+
+
+def load_prestige_config(path: Path | str = DEFAULT_CONFIG_PATH) -> Dict[str, Any]:
+    """Return the employer prestige gate from ``config.json``'s ``prestige`` section, defaulted."""
+    return {**DEFAULT_PRESTIGE_CONFIG, **load_config(path).get("prestige", {})}
+
+
 def load_email_config(path: Path | str = DEFAULT_CONFIG_PATH) -> Dict[str, Any]:
     """Return email settings from the ``EMAIL`` section, filled with defaults.
 

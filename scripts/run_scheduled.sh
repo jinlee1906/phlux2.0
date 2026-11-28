@@ -68,6 +68,11 @@ git checkout main
 retry 4 git fetch origin main
 git reset --hard origin/main
 
+# webdriver-manager's lock file is left behind if a run is killed mid-scrape
+# (one from Oct 2 silently blocked every Selenium employer for 7 weeks).
+# No legitimate holder lasts an hour, so clear anything older than that.
+find "$HOME/.wdm" -maxdepth 1 -name '.wdm-lock-*' -mmin +60 -print -delete 2>/dev/null || true
+
 .venv/bin/python main.py
 .venv/bin/python generate_readme.py
 

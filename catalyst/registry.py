@@ -33,13 +33,14 @@ def load_employers(path: Path | str = DEFAULT_EMPLOYERS_PATH) -> List[Employer]:
             ats_config=entry.get("ats_config") or {},
             hq_region=entry.get("hq_region"),
             enabled=entry.get("enabled", True),
+            prestige=entry.get("prestige"),
         )
         for entry in raw
     ]
 
 
 def _employer_to_dict(employer: Employer) -> dict:
-    return {
+    data = {
         "name": employer.name,
         "sector": employer.sector.value,
         "ats": employer.ats.value,
@@ -48,6 +49,9 @@ def _employer_to_dict(employer: Employer) -> dict:
         "hq_region": employer.hq_region,
         "enabled": employer.enabled,
     }
+    if employer.prestige:
+        data["prestige"] = employer.prestige
+    return data
 
 
 def save_employers(employers: List[Employer], path: Path | str = DEFAULT_EMPLOYERS_PATH) -> None:

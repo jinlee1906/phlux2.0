@@ -22,12 +22,14 @@ from .adapters.selenium_adapter import SeleniumAdapter
 from .adapters.workday import WorkdayAdapter
 from .classify import classify, matches_target_country
 from .config import (
+    load_prestige_config,
     load_scoring_config,
     load_target_countries,
     load_target_levels,
     load_target_regions,
 )
 from .models import ATS, Employer, Posting, posting_key
+from .prestige import passes_prestige
 from .registry import load_employers
 
 logger = logging.getLogger(__name__)
@@ -136,6 +138,8 @@ def run(
     """
     today = today or date.today()
     employers = employers if employers is not None else load_employers()
+    prestige_cfg = load_prestige_config()
+    employers = [e for e in employers if passes_prestige(e, prestige_cfg)]
     raw_postings = fetch_all(employers)
 
     # Compute each posting's key exactly once, before classify() runs — it

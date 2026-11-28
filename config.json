@@ -19,5 +19,10 @@
       "veto": -5,
       "location": 2
     }
+  },
+  "prestige": {
+    "_benchmark": "L'Oreal offer: field tier 3 (6 pts) + $28/hr (1 pt) = 7",
+    "min_score": 6,
+    "excluded_sectors": ["COSMETICS_FRAGRANCE"]
   }
 }
