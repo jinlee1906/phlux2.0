@@ -6,7 +6,7 @@ A personal job tracker for chemical engineering roles — process engineering, m
 ---
 
 ## 🔍 Top Postings
-*Showing the 5 highest-scoring of 5 active postings — full history in `data/postings.ndjson`*
+*Showing the 6 highest-scoring of 6 active postings — full history in `data/postings.ndjson`*
 
 
 <table>
@@ -34,6 +34,13 @@ A personal job tracker for chemical engineering roles — process engineering, m
   <td>ROBOTICS</td>
   <td>Los Altos, CA</td>
   <td>4.4</td>
+</tr>
+  <tr>
+  <td>GE Aerospace</td>
+  <td><a href="https://geaerospace.wd5.myworkdayjobs.com/en-US/GE_ExternalSite/job/Pomigliano-DArco/Internship---Combustor-Manufacturing-Engineer_R5043801-1">Internship - Combustor Manufacturing Engineer</a></td>
+  <td>AEROSPACE</td>
+  <td>Pomigliano D'Arco</td>
+  <td>3.0</td>
 </tr>
   <tr>
   <td>Anduril</td>
