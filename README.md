@@ -6,7 +6,7 @@ A personal job tracker for chemical engineering roles — process engineering, m
 ---
 
 ## 🔍 Top Postings
-*Showing the 5 highest-scoring of 5 active postings — full history in `data/postings.ndjson`*
+*Showing the 4 highest-scoring of 4 active postings — full history in `data/postings.ndjson`*
 
 
 <table>
@@ -21,13 +21,6 @@ A personal job tracker for chemical engineering roles — process engineering, m
   </thead>
   <tbody>
 
-  <tr>
-  <td>Bloom Energy</td>
-  <td><a href="https://bloomenergy.wd1.myworkdayjobs.com/en-US/BloomEnergyCareers/job/San-Jose-California/Process-Development-Engineering-Intern_JR-25333">Process Development Engineering Intern</a></td>
-  <td>ENERGY_STORAGE</td>
-  <td>San Jose, CA</td>
-  <td>4.1</td>
-</tr>
   <tr>
   <td>Toyota Research Institute</td>
   <td><a href="https://jobs.lever.co/tri/44812007-50a8-49e6-87ed-3fac9fa6b418">Accelerated Science Intern, Bridging Atomistic Modeling to Real Electrochemical Systems</a></td>
