@@ -1,9 +1,11 @@
 name: Job Scraper
 
 on:
-  push:
-    branches:
-      - main
+  # push trigger removed 2026-12-20 -- the local scheduler
+  # (scripts/run_scheduled.sh) commits its results to main every run, and
+  # each of those pushes was starting a redundant run of this workflow
+  # that failed on GitHub's runners. The local job already does the daily
+  # fetch/email/commit, so this workflow is now manual-only.
   # Disabled 2026-10-01 -- GitHub's native schedule trigger proved
   # unreliable on this account/repo: over a full week (2026-09-23 through
   # 2026-09-30), every run fired hours late (4.5-7h), with the delay
@@ -14,7 +16,7 @@ on:
   # fetch/classify/email/commit sequence directly on a local machine at a
   # precise time, bypassing this workflow (and GitHub's scheduler)
   # entirely for the daily trigger. This workflow still runs fine on
-  # workflow_dispatch/push. Left here, commented, in case schedule: is
+  # workflow_dispatch. Left here, commented, in case schedule: is
   # ever worth retrying.
   # schedule:
   #   - cron: '17 13 * * 1-5'
