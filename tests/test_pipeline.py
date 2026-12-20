@@ -109,7 +109,7 @@ class TestRun:
     def _run_with_postings(
         self, tmp_path, postings, *,
         scoring=None, target_regions=None, target_levels=None, target_countries=None,
-        persist=True, today=None,
+        persist=True, today=None, exclude_grad_only=True, employers=None,
     ):
         scoring = scoring or {
             "half_life_days": 14,
@@ -124,8 +124,10 @@ class TestRun:
              patch("catalyst.pipeline.load_scoring_config", return_value=scoring), \
              patch("catalyst.pipeline.load_target_regions", return_value=target_regions), \
              patch("catalyst.pipeline.load_target_levels", return_value=target_levels), \
-             patch("catalyst.pipeline.load_target_countries", return_value=target_countries):
-            return run(employers=[], storage_path=storage_path, persist=persist, today=today)
+             patch("catalyst.pipeline.load_target_countries", return_value=target_countries), \
+             patch("catalyst.pipeline.load_exclude_grad_only", return_value=exclude_grad_only), \
+             patch("catalyst.pipeline.load_prestige_config", return_value={"min_score": 0, "excluded_sectors": []}):
+            return run(employers=employers or [], storage_path=storage_path, persist=persist, today=today)
 
     def test_new_posting_gets_todays_date_as_first_seen(self, tmp_path):
         today = date(2026, 6, 1)
@@ -242,4 +244,88 @@ class TestRun:
             result = run(employers=[], storage_path=storage_path, persist=True)
 
         assert result.new == []
+        assert len(result.active) == 1
+
+
+
+class TestGradOnlyFilter:
+    """Postings limited to master's/PhD students are dropped from new/active."""
+
+    _run = TestRun._run_with_postings
+
+    def test_grad_only_title_dropped(self, tmp_path):
+        posting = _make_posting(title="Process Engineer PhD Intern", first_seen=date.today())
+        result = self._run(tmp_path, [posting])
+        assert result.active == [] and result.new == []
+
+    def test_grad_only_lever_description_dropped(self, tmp_path):
+        tri = _make_posting(
+            employer="Toyota Research Institute",
+            title="Accelerated Science Intern, Bridging Atomistic Modeling to Real Electrochemical Systems",
+            location="Los Altos, CA",
+            raw={
+                "descriptionPlain": "Join our electrocatalysis team.",
+                "lists": [{"text": "Qualifications", "content":
+                           "<li>Are currently enrolled in a doctoral program in STEM subjects.</li>"}],
+            },
+        )
+        result = self._run(tmp_path, [tri])
+        assert result.active == []
+
+    def test_undergrad_eligible_description_kept(self, tmp_path):
+        posting = _make_posting(
+            title="Process Engineer Intern",
+            raw={"content": "&lt;li&gt;Currently pursuing a BS or MS degree in Chemical Engineering.&lt;/li&gt;"},
+        )
+        result = self._run(tmp_path, [posting])
+        assert len(result.active) == 1
+        assert result.active[0].grad_only is False
+
+    def test_workday_description_fetched_only_for_postings_passing_filters(self, tmp_path):
+        employer = _make_employer(name="Micron", sector=Sector.SEMICONDUCTOR)
+        dry_etch = _make_posting(employer="Micron", title="Intern - Process Development Engineer, Dry Etch",
+                                 location="Boise, ID", raw={"externalPath": "/job/a"})
+        vmec = _make_posting(employer="Micron", title="Process Engineer Intern - VMEC",
+                             location="Manassas, VA", raw={"externalPath": "/job/b"})
+        unrelated = _make_posting(employer="Micron", title="Retail Sales Intern",
+                                  location="Boise, ID", raw={"externalPath": "/job/c"})
+        descriptions = {
+            "/job/a": "Currently pursuing an M.S. or Ph.D. in Chemical Engineering.",
+            "/job/b": "Currently pursuing a BS degree in Chemical Engineering.",
+        }
+        adapter = MagicMock()
+        adapter.fetch_description.side_effect = lambda e, p: descriptions[p.raw["externalPath"]]
+        with patch.dict("catalyst.pipeline._ADAPTERS", {ATS.WORKDAY: adapter}):
+            result = self._run(tmp_path, [dry_etch, vmec, unrelated], employers=[employer])
+
+        assert [p.title for p in result.active] == ["Process Engineer Intern - VMEC"]
+        fetched = {c.args[1].raw["externalPath"] for c in adapter.fetch_description.call_args_list}
+        assert fetched == {"/job/a", "/job/b"}  # never for the vetoed posting
+
+    def test_failed_description_fetch_keeps_posting_and_rechecks_next_run(self, tmp_path):
+        employer = _make_employer(name="Micron")
+        posting = _make_posting(employer="Micron", title="Process Engineer Intern", raw={"externalPath": "/job/a"})
+        adapter = MagicMock()
+        adapter.fetch_description.return_value = None
+        with patch.dict("catalyst.pipeline._ADAPTERS", {ATS.WORKDAY: adapter}):
+            result = self._run(tmp_path, [posting], employers=[employer])
+        assert len(result.active) == 1
+        stored = load_storage(tmp_path / "storage.json")
+        assert list(stored.values())[0]["grad_only"] is None
+
+    def test_cached_result_reused_without_refetching(self, tmp_path):
+        employer = _make_employer(name="Micron")
+        posting = _make_posting(employer="Micron", title="Process Engineer Intern", raw={"externalPath": "/job/a"})
+        key = posting_key(posting.employer, posting.title, posting.location)
+        save_storage({key: {"first_seen": date.today().isoformat(), "grad_only": True}}, tmp_path / "storage.json")
+        adapter = MagicMock()
+        with patch.dict("catalyst.pipeline._ADAPTERS", {ATS.WORKDAY: adapter}):
+            result = self._run(tmp_path, [posting], employers=[employer])
+        assert result.active == []
+        adapter.fetch_description.assert_not_called()
+        assert load_storage(tmp_path / "storage.json")[key]["grad_only"] is True
+
+    def test_filter_can_be_turned_off(self, tmp_path):
+        posting = _make_posting(title="Process Engineer PhD Intern")
+        result = self._run(tmp_path, [posting], exclude_grad_only=False)
         assert len(result.active) == 1

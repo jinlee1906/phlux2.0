@@ -22,12 +22,14 @@ from .adapters.selenium_adapter import SeleniumAdapter
 from .adapters.workday import WorkdayAdapter
 from .classify import classify, matches_target_country
 from .config import (
+    load_exclude_grad_only,
     load_prestige_config,
     load_scoring_config,
     load_target_countries,
     load_target_levels,
     load_target_regions,
 )
+from .eligibility import description_from_raw, is_grad_only_description, is_grad_only_title
 from .models import ATS, Employer, Posting, posting_key
 from .prestige import passes_prestige
 from .registry import load_employers
@@ -100,7 +102,31 @@ def _posting_to_dict(posting: Posting) -> dict:
         "score": posting.score,
         "tags": posting.tags,
         "cohort": posting.cohort,
+        "grad_only": posting.grad_only,
     }
+
+
+def check_grad_only(posting: Posting, employer: Employer | None) -> bool | None:
+    """Decide whether *posting* is limited to master's/PhD students.
+
+    Title first (free), then the description the adapter already returned
+    (Lever, Greenhouse), then — for Workday only — one detail request.
+    Returns None when nothing could be read, so the caller keeps the posting
+    and tries again next run rather than guessing.
+    """
+    if is_grad_only_title(posting.title):
+        return True
+    description = description_from_raw(posting.raw)
+    if description is None and employer is not None and employer.ats == ATS.WORKDAY:
+        adapter = _ADAPTERS.get(ATS.WORKDAY)
+        fetch_description = getattr(adapter, "fetch_description", None)
+        if fetch_description is not None:
+            description = fetch_description(employer, posting)
+    if description is None:
+        # Selenium (titles only) or a failed fetch: the title check is all
+        # we have. Count it as checked only when there was nothing to fetch.
+        return False if employer is not None and employer.ats == ATS.SELENIUM else None
+    return is_grad_only_description(description)
 
 
 def load_storage(path: Path | str = DEFAULT_STORAGE_PATH) -> Dict[str, dict]:
@@ -178,6 +204,21 @@ def run(
         and p.level.value in target_levels
         and matches_target_country(p.location, target_countries)
     ]
+
+    # Drop internships limited to master's/PhD students. Only checked for
+    # postings that already passed the filters above (a Workday description
+    # costs one extra request each), and cached in storage.json by key so
+    # each posting is checked once, not every run.
+    if load_exclude_grad_only():
+        employers_by_name = {e.name: e for e in employers}
+        for posting, key in active_keyed:
+            cached = stored.get(key, {}).get("grad_only")
+            posting.grad_only = (
+                cached if cached is not None
+                else check_grad_only(posting, employers_by_name.get(posting.employer))
+            )
+        active_keyed = [(p, key) for p, key in active_keyed if not p.grad_only]
+
     active_keyed.sort(key=lambda pk: pk[0].score, reverse=True)
 
     active = [p for p, _ in active_keyed]

@@ -8,7 +8,8 @@
   "targets": {
     "levels": ["INTERNSHIP", "CO_OP"],
     "regions": ["New York City", "California", "Pittsburgh"],
-    "countries": ["US"]
+    "countries": ["US"],
+    "exclude_grad_only": true
   },
   "scoring": {
     "half_life_days": 14,

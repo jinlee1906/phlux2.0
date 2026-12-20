@@ -8,6 +8,7 @@ from catalyst.config import (
     DEFAULT_TARGET_COUNTRIES,
     DEFAULT_TARGET_LEVELS,
     load_config,
+    load_exclude_grad_only,
     load_scoring_config,
     load_target_countries,
     load_target_levels,
@@ -146,3 +147,19 @@ def test_real_config_json_has_expected_scoring_values():
     assert result["min_score"] == 1.0
     assert result["half_life_days"] == DEFAULT_SCORING_CONFIG["half_life_days"]
     assert result["weights"] == DEFAULT_SCORING_CONFIG["weights"]
+
+
+def test_load_exclude_grad_only_defaults_to_true(tmp_path):
+    cfg = tmp_path / "config.json"
+    cfg.write_text(json.dumps({"targets": {}}), encoding="utf-8")
+    assert load_exclude_grad_only(cfg) is True
+
+
+def test_load_exclude_grad_only_can_be_turned_off(tmp_path):
+    cfg = tmp_path / "config.json"
+    cfg.write_text(json.dumps({"targets": {"exclude_grad_only": False}}), encoding="utf-8")
+    assert load_exclude_grad_only(cfg) is False
+
+
+def test_real_config_json_excludes_grad_only():
+    assert load_exclude_grad_only() is True

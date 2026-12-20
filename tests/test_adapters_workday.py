@@ -348,3 +348,46 @@ class TestWorkdayHostLock:
                 t.join(timeout=5)
 
         assert active["max"] == 1, "two Workday fetches ran concurrently — the host lock isn't serializing them"
+
+
+class TestWorkdayFetchDescription:
+    @pytest.fixture(autouse=True)
+    def _no_sleep(self):
+        with patch("catalyst.adapters.workday.time.sleep"):
+            yield
+
+    def _posting(self, external_path="/job/Boise-ID/Intern---Dry-Etch_JR107326"):
+        from catalyst.models import Posting
+        return Posting(
+            employer="Micron", title="Intern - Process Development Engineer, Dry Etch",
+            url=None, location="Boise, ID", posted_date=None, first_seen=date.today(),
+            sector=Sector.SEMICONDUCTOR, level=Level.UNKNOWN, score=0.0, tags=[],
+            raw={"externalPath": external_path} if external_path else {},
+        )
+
+    def test_requests_cxs_detail_url_and_returns_plain_text(self):
+        employer = _make_employer(name="Micron", ats_config={"tenant": "micron", "wd_host": "wd1", "site": "External"})
+        payload = {"jobPostingInfo": {"jobDescription": "<ul><li>Currently pursuing an M.S. or Ph.D.</li></ul>"}}
+        with patch("catalyst.adapters.workday.requests.get", return_value=_mock_response(payload)) as get:
+            text = WorkdayAdapter().fetch_description(employer, self._posting())
+        assert get.call_args[0][0] == (
+            "https://micron.wd1.myworkdayjobs.com/wday/cxs/micron/External/job/Boise-ID/Intern---Dry-Etch_JR107326"
+        )
+        assert "Currently pursuing an M.S. or Ph.D." in text
+        assert "<li>" not in text
+
+    def test_http_error_returns_none(self):
+        employer = _make_employer()
+        with patch("catalyst.adapters.workday.requests.get", return_value=_mock_response({}, status_code=500)):
+            assert WorkdayAdapter().fetch_description(employer, self._posting()) is None
+
+    def test_connection_error_returns_none(self):
+        employer = _make_employer()
+        with patch("catalyst.adapters.workday.requests.get", side_effect=requests.ConnectionError("reset")):
+            assert WorkdayAdapter().fetch_description(employer, self._posting()) is None
+
+    def test_no_external_path_makes_no_request(self):
+        employer = _make_employer()
+        with patch("catalyst.adapters.workday.requests.get") as get:
+            assert WorkdayAdapter().fetch_description(employer, self._posting(external_path=None)) is None
+        get.assert_not_called()

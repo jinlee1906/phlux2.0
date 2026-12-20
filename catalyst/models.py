@@ -82,6 +82,10 @@ class Posting:
     # Added in Phase 4 so cycles that have already closed can be filtered out;
     # defaults to None so adapters (which don't classify) don't need updating.
     cohort: str | None = None
+    # True if the posting is limited to master's/PhD students (see
+    # catalyst/eligibility.py), False if checked and open to undergrads,
+    # None if never checked (e.g. it didn't pass the score filters).
+    grad_only: bool | None = None
 
 
 # A trailing requisition ID. Four ways a code can be recognizable as an ID

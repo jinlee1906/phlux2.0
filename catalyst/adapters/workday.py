@@ -29,6 +29,7 @@ from typing import List
 import requests
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_fixed
 
+from ..eligibility import html_to_text
 from ..models import Employer, Level, Posting
 
 logger = logging.getLogger(__name__)
@@ -161,3 +162,37 @@ class WorkdayAdapter:
                 time.sleep(_PER_HOST_DELAY_SECONDS)
 
         return postings
+
+    def fetch_description(self, employer: Employer, posting: Posting) -> str | None:
+        """Fetch one posting's full description from the CXS job-detail
+        endpoint (``{base}/wday/cxs/{tenant}/{site}{externalPath}``).
+
+        The list endpoint used by :meth:`fetch` returns titles only, so this
+        is called separately — and only for the few postings that already
+        passed the score/level/country filters (see pipeline.run()). Shares
+        the process-wide Workday lock and per-host delay. Returns None on any
+        failure; callers must treat None as "unknown", never as "grad-only".
+        """
+        tenant = employer.ats_config.get("tenant")
+        wd_host = employer.ats_config.get("wd_host")
+        site = employer.ats_config.get("site")
+        external_path = (posting.raw or {}).get("externalPath")
+        if not tenant or not wd_host or not site or not external_path:
+            return None
+
+        url = f"https://{tenant}.{wd_host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}{external_path}"
+        with _WORKDAY_HOST_LOCK:
+            try:
+                response = requests.get(
+                    url, headers={"Accept": "application/json"}, timeout=_TIMEOUT_SECONDS
+                )
+                response.raise_for_status()
+                info = response.json().get("jobPostingInfo") or {}
+            except (requests.RequestException, ValueError, AttributeError) as exc:
+                logger.warning("Workday description fetch failed for %s: %s", posting.title, exc)
+                return None
+            finally:
+                time.sleep(_PER_HOST_DELAY_SECONDS)
+
+        description = info.get("jobDescription")
+        return html_to_text(description) if description else None

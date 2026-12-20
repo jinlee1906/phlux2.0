@@ -55,6 +55,12 @@ def load_target_countries(path: Path | str = DEFAULT_CONFIG_PATH) -> list[str]:
     return load_config(path).get("targets", {}).get("countries", DEFAULT_TARGET_COUNTRIES)
 
 
+def load_exclude_grad_only(path: Path | str = DEFAULT_CONFIG_PATH) -> bool:
+    """Return ``targets.exclude_grad_only`` — whether to drop postings limited
+    to master's/PhD students (catalyst/eligibility.py). On by default."""
+    return bool(load_config(path).get("targets", {}).get("exclude_grad_only", True))
+
+
 # Defaults for the Phase 4a scoring formula. half_life_days controls the
 # recency decay; weights are the per-category multipliers in the S formula.
 DEFAULT_SCORING_CONFIG: Dict[str, Any] = {
