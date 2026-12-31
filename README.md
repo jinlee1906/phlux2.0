@@ -6,7 +6,7 @@ A personal job tracker for chemical engineering roles — process engineering, m
 ---
 
 ## 🔍 Top Postings
-*Showing the 0 highest-scoring of 0 active postings — full history in `data/postings.ndjson`*
+*Showing the 1 highest-scoring of 1 active postings — full history in `data/postings.ndjson`*
 
 
 <table>
@@ -21,6 +21,13 @@ A personal job tracker for chemical engineering roles — process engineering, m
   </thead>
   <tbody>
 
+  <tr>
+  <td>Toyota Research Institute</td>
+  <td><a href="https://jobs.lever.co/tri/44812007-50a8-49e6-87ed-3fac9fa6b418">Accelerated Science Intern, Bridging Atomistic Modeling to Real Electrochemical Systems</a></td>
+  <td>ROBOTICS</td>
+  <td>Los Altos, CA</td>
+  <td>5.0</td>
+</tr>
 
   </tbody>
 </table>
